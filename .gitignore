@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+*.ipynb
+
+# Logs & runtime outputs
+*.log
+outputs/
+serving_workdirs/
+
+# Experiment tracking
+wandb/
+
+# Large data & model directories
+checkpoints/
+anno_data/
+objaverse_data/
+modelnet40_data/
+omniobject3d_data/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Generated files
+README.html
+Tex/

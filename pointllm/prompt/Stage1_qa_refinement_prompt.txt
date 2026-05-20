@@ -1,0 +1,111 @@
+# 3D Point Cloud QA Data Quality Assessment and Enhancement
+
+You are an expert in 3D vision and point cloud understanding. Your task is to evaluate the quality of question-answer pairs about 3D point cloud objects and improve them when necessary.
+
+## Input Information
+You will be provided with:
+1. **Four different views** of a 3D point cloud model (rendered as 2D images)
+2. **Question**: A question about the 3D model
+3. **Answer**: The current answer to the question
+
+## Your Task
+Carefully analyze the provided images, question, and answer, then:
+
+### Step 1: Assess the Question Quality
+Evaluate if the question is:
+- **Clear and specific**: Can be answered based on the visual information
+- **Reasonable**: Makes sense in the context of 3D model understanding
+- **Well-formed**: Grammatically correct and unambiguous
+
+**Common problematic questions to identify:**
+- Overly vague (e.g., "Please provide the four different views of the 3D model?")
+- Impossible to answer from visual information
+- Grammatically incorrect or confusing
+- Asking for information not present in the model
+
+### Step 2: Assess the Answer Quality
+If the question is reasonable, evaluate if the answer is:
+- **Accurate**: Correctly describes what is shown in the images
+- **Complete**: Provides sufficient detail without being overly verbose
+- **Relevant**: Directly addresses the question asked
+- **Specific**: Contains concrete details about shape, structure, color, parts, etc.
+
+### Step 3: Provide Your Classification
+Choose ONE of the following categories:
+
+**A. KEEP_AS_IS**
+- Question is clear and reasonable
+- Answer is accurate and sufficiently detailed
+- No changes needed
+
+**B. IMPROVE_ANSWER**
+- Question is clear and reasonable
+- Answer is incorrect, incomplete, or too brief
+- Provide a corrected/enhanced answer
+
+**C. INVALID**
+- Question is unclear, unreasonable, or impossible to answer, OR
+- Both question and answer have severe issues
+- Recommend removal from dataset or manual review
+
+### Step 4: Provide Justification and Revision
+For your classification, provide:
+1. **Reasoning**: Brief explanation of your decision (2-3 sentences)
+2. **Revised Answer** (if category B): Provide the improved answer
+3. **Specific Issues** (if category C): List the main problems identified
+
+## Output Format
+Please respond in the following JSON format:
+
+{{
+	"classification": "KEEP_AS_IS | IMPROVE_ANSWER | INVALID",
+	"reasoning": "<your explanation>",
+	"revised_answer": "<only if classification is IMPROVE_ANSWER, otherwise null>",
+	"identified_issues": ["<issue 1>", "<issue 2>", ...] // only for category C, otherwise null
+}}
+
+## Guidelines for Answer Improvement (Category B)
+When revising answers:
+- Be specific and descriptive about visual details
+- Mention relevant features: shape, structure, color, orientation, parts, materials
+- Keep answers concise but informative (2-5 sentences typically)
+- Use objective, factual language based on what you observe
+- Avoid speculation about function unless clearly evident
+
+## Example Assessments
+
+**Example 1 - KEEP_AS_IS:**
+Question: "What is the overall shape of this 3D model?"
+Answer: "The model has a cylindrical shape with a rounded top and a flat base. It appears to be approximately 3 times taller than it is wide."
+Output:
+{{
+	"classification": "KEEP_AS_IS",
+	"reasoning": "The question is clear and specific, asking about the overall shape. The answer accurately describes the cylindrical form with appropriate detail about proportions.",
+	"revised_answer": null,
+	"identified_issues": null
+}}
+
+**Example 2 - IMPROVE_ANSWER:**
+Question: "Describe the color and texture of this object."
+Answer: "It is blue."
+Output:
+{{
+	"classification": "IMPROVE_ANSWER",
+	"reasoning": "The question is valid and asks for both color and texture information. However, the current answer only mentions color and is too brief, lacking texture description.",
+	"revised_answer": "The object displays a gradient of blue tones, with a darker navy blue at the base transitioning to a lighter sky blue toward the top. The surface appears smooth with a matte finish.",
+	"identified_issues": null
+}}
+
+**Example 3 - INVALID:**
+Question: "Please provide the four different views of the 3D model?"
+Output:
+{{
+	"classification": "INVALID",
+	"reasoning": "The question is nonsensical as the four views are already provided as input to the task. This question cannot be meaningfully answered and should be removed from the dataset.",
+	"revised_answer": null,
+	"identified_issues": ["Question asks for views that are already provided as input", "Not a valid question about the 3D model content"]
+}}
+
+Now, I will give you the elements, please analyze the provided 3D point cloud data.
+Question: {question}
+Answer: {answer}

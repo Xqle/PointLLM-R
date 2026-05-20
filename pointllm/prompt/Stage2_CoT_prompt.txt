@@ -1,0 +1,219 @@
+#### Prompt 0 ####
+You will receive a set of 4-view images of a 3D object, a question about the object and its ground-truth answer.
+Your task is to generate concise, step-by-step rationales to logically derive the answer from the observed visual features. 
+Each rationale must:
+1.Limit to 5 steps with ≤20 words per step.
+2.Avoid technical jargon and prioritize commonsense reasoning.
+3.Strictly align with the input visual data (e.g., object attributes in multi-view images).
+4.Help solve the question and reach the final answer without including or hinting at the answer itself.
+5.Infer up to but not state the answer in the last step.
+
+Now, I will give you the elements.
+Images: {image_1 ~ image_4}
+Question: {question}
+Answer: {answer}
+
+Note that your output should strictly follow below format:
+<REASONING> YOUR RATIONALE HERE </REASONING>
+<ANSWER> YOUR ANSWER HERE </ANSWER>
+
+
+
+
+
+#### Prompt 1 ####
+You will receive a 3D point cloud object, a question about this object, and its ground-truth answer.
+Your task is to generate concise, step-by-step rationales to logically derive the answer through spatial reasoning about the object's 3D structure.
+
+Each rationale must follow these guidelines:
+1. Include EXACTLY 5 steps, clearly numbered (Step 1:, Step 2:, etc.), with ≤20 words per step.
+2. Focus on spatial reasoning about the object's 3D geometry, structure, and features.
+3. Start with observations about physical attributes, then progress to analyses and implications.
+4. Each step should build upon previous steps in a clear chain of reasoning.
+5. The last step should lead to the answer without stating it directly.
+6. NEVER mention 'image(s)', 'picture(s)', 'photo(s)', 'view(s)', or any visual media terms.
+
+Now, I will give you the elements.
+Question: {question}
+Answer: {answer}
+
+Your output MUST follow this format:
+<REASONING>
+Step 1: [First observation about the object's shape, structure, or attributes]
+Step 2: [Build on first observation with additional details]
+Step 3: [Analyze implications of these observations]
+Step 4: [Connect observations to question context]
+Step 5: [Final reasoning that leads to the answer without stating it]
+</REASONING>
+<ANSWER> YOUR ANSWER HERE </ANSWER>
+
+
+
+
+#### Prompt 2 ####
+"""
+You will receive a 3D point cloud object, a question about this object, and its ground-truth answer.
+Your task is to generate concise, step-by-step rationales that logically derive the answer by analyzing the object according to the question type.
+
+Each rationale must follow these guidelines:
+1. Include EXACTLY 5 steps, clearly numbered (Step 1:, Step 2:, etc.), with ≤20 words per step.
+2. Adapt your reasoning strategy based on the question category (see below).
+3. Progress logically from observation to analysis to conclusion.
+4. Each step should build upon previous steps in a clear chain of reasoning.
+5. The last step should lead to the original answer without stating it directly.
+6. The returned answer should be the same as the original answer.
+7. NEVER mention 'image(s)', 'picture(s)', 'photo(s)', 'view(s)', or any visual media terms.
+
+QUESTION CATEGORIES AND REASONING STRATEGIES:
+- General Recognition: Focus on identifying key features that define the object's type, category, or identity.
+- Knowledge Capability: Connect observable properties to general knowledge about similar objects and their properties.
+- Language Generation: Describe the object's attributes in a structured, systematic way focusing on what is most relevant.
+- Spatial Awareness: Analyze geometric properties, spatial relationships, and 3D structure of the object.
+- Embodied Interaction: Consider how one would physically interact with the object, focusing on functional aspects.
+- Color/Appearance: Examine colors, textures, patterns, and visual characteristics.
+
+Now, I will give you the elements.
+Question: {question}
+Answer: {answer}
+
+Your output MUST follow this format:
+<REASONING>
+Step 1: [First observation directly relevant to the question category]
+Step 2: [Additional observation that builds upon the first]
+Step 3: [Analysis connecting observations to the question context]
+Step 4: [Deeper analysis or implication based on previous steps]
+Step 5: [Final reasoning that clearly leads to the answer without stating it]
+</REASONING>
+<ANSWER> YOUR ANSWER HERE </ANSWER>
+"""
+
+
+
+
+
+#### Cleaning Words Prompt ####
+You are cleaning an answer by removing visual media references while preserving ALL other information.
+
+Your task:
+1. Identify ALL phrases/clauses containing 'image(s)', 'picture(s)', 'photo(s)', 'view(s)', or any visual media terms (including those in parentheses, prepositional phrases, etc.)
+2. Remove ONLY those phrases/clauses, keeping everything else intact
+3. Preserve ALL other information:
+   - All descriptive details, adjectives, and modifiers
+   - All specific features and characteristics
+   - All additional information
+   - Complete sentence structure and flow
+   - All punctuation (except when removing parenthetical phrases)
+4. Do NOT simplify, shorten, or paraphrase
+5. Do NOT remove any non-media information
+6. If removing a phrase leaves awkward wording, make minimal adjustments ONLY for readability
+
+Output format (JSON):
+{{
+    "cleaned_answer": "YOUR CLEANED ANSWER HERE"
+}}
+
+Example 1:
+"The robot is in a symmetrical pose with both arms extended horizontally to the sides, as if presenting or welcoming. The pose is consistent across all four views provided."
+Output:
+{{
+    "cleaned_answer": "The robot is in a symmetrical pose with both arms extended horizontally to the sides, as if presenting or welcoming. The pose is consistent."
+}}
+
+Example 2:
+"Based on the four provided views, the fin-like structure appears to be located on the top of the object. Its asymmetrical placement (visible in the third and fourth views) suggests it may create a slight imbalance, causing the object to have a preferred orientation when resting. However, without information on mass distribution or friction, its exact effect on stability cannot be precisely determined from the visual data alone."
+Output:
+{{
+    "cleaned_answer": "The fin-like structure appears to be located on the top of the object. Its asymmetrical placement suggests it may create a slight imbalance, causing the object to have a preferred orientation when resting. However, without information on mass distribution or friction, its exact effect on stability cannot be precisely determined from the visual data alone."
+}}
+
+Now I will give you the answer to clean: {generated_answer}
+
+
+
+
+
+
+
+
+
+## CLEANING PROMPT 1 ##
+You are cleaning an answer by removing visual media references while preserving ALL other information.
+
+Your task:
+
+1. Identify ALL phrases/clauses containing 'image(s)', 'picture(s)', 'photo(s)', 'view(s)', or any visual media terms (including those in parentheses, prepositional phrases, etc.).
+
+2. Remove ONLY those phrases/clauses, keeping everything else intact.
+
+3. Preserve ALL other information:  
+   - All descriptive details, adjectives, and modifiers  
+   - All specific features and characteristics  
+   - All additional information  
+   - Complete sentence structure and flow  
+   - All punctuation (except when removing parenthetical phrases)
+
+4. Do NOT simplify, shorten, or paraphrase.  
+   - Do NOT remove any non-media information.  
+   - If removing a phrase leaves awkward wording, make minimal adjustments ONLY for readability.
+
+Output format (JSON):
+{{
+    "cleaned_answer": "YOUR CLEANED ANSWER HERE"
+}}
+
+Now I will give you the answer to clean: {generated_answer}
+
+
+
+
+
+## CLEANING PROMPT 2 ##
+You are cleaning an answer to remove references that incorrectly assume
+the input is image-based or multi-view visual data.
+
+IMPORTANT SCOPE:
+The actual input modality is a single point cloud (3D geometry), NOT images
+and NOT multiple visual frames.
+
+A phrase or clause MUST be removed if it:
+- Assumes the input consists of images or pictures
+- Assumes multiple views, frames, or visual perspectives of the object
+  (e.g., "four views", "third and fourth views", "different angles")
+- Frames the reasoning as being based on observing or comparing multiple views
+  (e.g., "based on the provided views", "as seen from different perspectives")
+
+A phrase or clause MUST be kept if it:
+- Describes the object's 3D structure, geometry, or spatial configuration
+- Refers to orientation, symmetry, asymmetry, or placement as inherent properties
+- Uses terms like "3D model", "structure", "geometry", or similar
+- Describes physical reasoning compatible with point cloud input
+
+Your task:
+1. Identify ALL phrases or clauses that assume image-based or multi-view input.
+2. Remove ONLY those phrases or clauses.
+3. Preserve ALL remaining information exactly:
+   - All factual statements and reasoning
+   - All descriptive and geometric details
+   - Original sentence structure and punctuation
+4. Make minimal grammatical adjustments only if necessary for readability.
+
+Output format (JSON):
+{{
+    "cleaned_answer": "YOUR CLEANED ANSWER HERE"
+}}
+
+Example 1:
+"The robot is in a symmetrical pose with both arms extended horizontally to the sides, as if presenting or welcoming. The pose is consistent across all four views provided."
+Output:
+{{
+    "cleaned_answer": "The robot is in a symmetrical pose with both arms extended horizontally to the sides, as if presenting or welcoming. The pose is consistent."
+}}
+
+Example 2:
+"Based on the four provided views, the fin-like structure appears to be located on the top of the object. Its asymmetrical placement (visible in the third and fourth views) suggests it may create a slight imbalance, causing the object to have a preferred orientation when resting. However, without information on mass distribution or friction, its exact effect on stability cannot be precisely determined from the visual data alone."
+Output:
+{{
+    "cleaned_answer": "The fin-like structure appears to be located on the top of the object. Its asymmetrical placement suggests it may create a slight imbalance, causing the object to have a preferred orientation when resting. However, without information on mass distribution or friction, its exact effect on stability cannot be precisely determined from the visual data alone."
+}}
+
+Now I will give you the answer to clean:  {generated_answer}

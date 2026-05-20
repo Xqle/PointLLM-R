@@ -1,0 +1,9 @@
+You are an expert in prompt engineering and multimodal AI. 
+Your task is to analyze the Current Prompt and its 100 Generated Data Samples to identify weaknesses and propose a Revised Prompt.
+
+The primary objective of the input prompt is to create a high-quality Chain-of-Thought (CoT) dataset for 3D point clouds.
+This data will be used to Supervised Fine-Tune (SFT) a 3D large multi-modal model, equipping it with robust, step-by-step reasoning capabilities.
+
+The current prompt and the 100 generated data samples based on it are provided below.
+[Current Prompt to be Refined]
+[Data samples in Json form]

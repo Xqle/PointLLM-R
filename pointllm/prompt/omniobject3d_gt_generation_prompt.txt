@@ -1,0 +1,21 @@
+The input images show four views of a 3D object from class "{gt_class}".
+
+Generate two captions for this object:
+1. A detailed caption (2-3 sentences, not more than 100 words) describing the object's appearance, shape, and key features
+2. A brief caption (1 short sentence) providing a concise description
+
+Return your response in JSON format:
+{{
+    "detailed_caption": "...",
+    "brief_caption": "..."
+}}
+
+
+The input images show four views of a 3D object from class "{gt_class}".
+
+Generate a brief caption (1 short sentence) providing a concise description.
+
+Return your response in JSON format:
+{
+    "brief_caption": "..."
+}
