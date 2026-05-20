@@ -14,7 +14,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/ACM SIGGRAPH-2026-teal" />
   &nbsp;
-  <a href="https://vcc.tech/research/2026/PointLLM">
+  <a href="https://vcc.tech/research/2026/PointLLM-R">
     <img src="https://img.shields.io/badge/Project Page-PointLLM--R-red" />
   </a>
   &nbsp;
