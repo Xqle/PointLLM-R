@@ -36,11 +36,7 @@ def init_model(args):
     point_backbone_config = model.get_model().point_backbone_config
     
     if mm_use_point_start_end:
-        if "v1" in model_path.lower():
-            conv_mode = "vicuna_v1_1"
-        else:
-            raise NotImplementedError
-
+        conv_mode = "vicuna_v1_1"
         conv = conv_templates[conv_mode].copy()
 
     stop_str = conv.sep if conv.sep_style != SeparatorStyle.TWO else conv.sep2

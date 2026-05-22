@@ -12,14 +12,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ACM SIGGRAPH-2026-teal" />
-  &nbsp;
   <a href="https://vcc.tech/research/2026/PointLLM-R">
-    <img src="https://img.shields.io/badge/Project Page-PointLLM--R-red" />
+    <img src="https://img.shields.io/badge/📄-Project_Page-a8305f?style=flat-square" />
   </a>
-  &nbsp;
+  &nbsp;&nbsp;
+  <a href="https://arxiv.org/abs/2605.22013">
+    <img src="https://img.shields.io/badge/arXiv-2605.22013-b31b1b?style=flat-square&logo=arxiv&logoColor=white" />
+  </a>
+  &nbsp;&nbsp;
   <a href="https://huggingface.co/collections/QileXu/pointllm-r">
-    <img src="https://img.shields.io/badge/🤗 Models and Data-PointLLM--R-orange" />
+    <img src="https://img.shields.io/badge/🤗-Models_%26_Data-b45309?style=flat-square" />
   </a>
 </p>
 
@@ -143,6 +145,7 @@ bash scripts/eval/objaverse.sh
 
 ```bash
 python pointllm/eval/PointLLM_chat.py \
-    --model_name QileXu/PointLLM-R-7B \
-    --data_path ./data/objaverse_data/<object_id>.ply
+    --model_path QileXu/PointLLM-R-7B
 ```
+
+After startup, the script prompts you to enter an object ID (from `./data/objaverse_data`) and then enter your questions interactively. Enter `q` to quit, or `exit` to end the current object's conversation and switch to a new one.
