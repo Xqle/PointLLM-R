@@ -12,7 +12,7 @@ DATA_NUM=55k
 CoT_PROMPT_INDEX=2
 model_name_or_path=RunsenXu/${MODEL_NAME} # Path to the output dir of stage 1 training
 data_path=data/objaverse_data
-anno_path=data/anno_data/PoCoTI_55k.json
+anno_path=data/anno_data/PoCoTI_55K.json
 output_dir=checkpoints/$TAG'_'$date'_'$DATA_NUM'_'${MODEL_NAME}
 
 cd $dir_path
