@@ -12,17 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://vcc.tech/research/2026/PointLLM-R">
-    <img src="https://img.shields.io/badge/📄-Project_Page-a8305f?style=flat-square" />
-  </a>
+  <a href="https://vcc.tech/research/2026/PointLLM-R"><img src="https://img.shields.io/badge/📄-Project_Page-a8305f?style=flat-square" /></a>
   &nbsp;&nbsp;
-  <a href="https://arxiv.org/abs/2605.22013">
-    <img src="https://img.shields.io/badge/arXiv-2605.22013-b31b1b?style=flat-square&logo=arxiv&logoColor=white" />
-  </a>
+  <a href="https://arxiv.org/abs/2605.22013"><img src="https://img.shields.io/badge/arXiv-2605.22013-b31b1b?style=flat-square&logo=arxiv&logoColor=white" /></a>
   &nbsp;&nbsp;
-  <a href="https://huggingface.co/collections/QileXu/pointllm-r">
-    <img src="https://img.shields.io/badge/🤗-Models_%26_Data-b45309?style=flat-square" />
-  </a>
+  <a href="https://huggingface.co/collections/QileXu/pointllm-r"><img src="https://img.shields.io/badge/🤗-Models_%26_Data-b45309?style=flat-square" /></a>
 </p>
 
 ---
